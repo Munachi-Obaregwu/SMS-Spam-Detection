@@ -189,7 +189,7 @@ if "analysis_results" in st.session_state:
 
     st.caption(
         "These figures show the individual model predictions, "
-        "not a combined ensemble prediction."
+        "not a combined prediction."
     )
 
     st.divider()
