@@ -44,7 +44,7 @@ def display_model_result(model_name, result):
         if prediction == "SPAM":
             st.error("🚨 SPAM")
         else:
-            st.success("✅ HAM")
+            st.success("✅ HAM (Legitimate)")
 
         if "probability" in result:
             ham_probability = result["probability"]["HAM"] * 100
