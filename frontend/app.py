@@ -69,7 +69,7 @@ def display_model_result(model_name, result):
 
 # HEADER
 st.markdown(
-    '<p class="main-title">📩 SMS Spam Detector</p>',
+    '<h1 class="main-title">📩 SMS Spam Detector</h1>',
     unsafe_allow_html=True
 )
 
