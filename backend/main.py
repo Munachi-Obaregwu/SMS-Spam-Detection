@@ -1,6 +1,7 @@
 import joblib
 import numpy as np
 import tensorflow as tf
+import logging
 
 from pathlib import Path
 from fastapi import FastAPI, HTTPException
@@ -49,6 +50,8 @@ def load_assets_utf8(self, dir_path):
 
 IndexLookup.save_assets = save_assets_utf8
 IndexLookup.load_assets = load_assets_utf8
+
+logger = logging.getLogger(__name__)
 
 # 2. INITIALIZE FASTAPI
 app = FastAPI(
@@ -199,8 +202,11 @@ def predict_sms(request: SMSRequest):
             "results": results
         }
 
-    except Exception as error:
-        raise HTTPException(
-            status_code=500,
-            detail=f"Prediction failed: {str(error)}"
-        )
+    except Exception:
+            logger.exception("An error occurred during sms prediction.")
+    
+            raise HTTPException(
+                status_code=500,
+                detail="Prediction failed. Please try again later."
+            )
+    
